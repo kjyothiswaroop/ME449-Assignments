@@ -17,7 +17,7 @@ class UR5PlanControl:
         self.damping = 0.5
         self.Msb = np.eye(4)
         self.Kp = np.eye(6) * 10
-        self.Kd = np.eye(6) * 5
+        self.Kd = np.eye(6) * 2
         self.dt = 0.01
 
         for M in urParams.Mlist:
@@ -88,7 +88,7 @@ class UR5PlanControl:
 
             e = self.wrap_angle(q_des - self.q)
             edot = qd_des - self.qdot
-            g = np.array([0, 0, -9.80])
+            g = np.array([0, 0, 0])
             Ftip = np.zeros(6)
 
             # full torque command
